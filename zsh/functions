@@ -1,0 +1,123 @@
+## Functions
+
+# jdk
+function jdk() {
+    version=$1
+    JAVA_HOME=$(/usr/libexec/java_home -v"$version");
+    export JAVA_HOME
+    java -version
+}
+
+# Docker
+function remove_empty_images(){
+    EMPTY_IMAGES=($(docker images -f 'dangling=true' -q|xargs))
+    docker rmi ${EMPTY_IMAGES[*]}
+}
+
+function stop_and_rm_all_containers(){
+    CONTAINER_IDS="$(docker ps -a -q)"
+    if [ -n "${CONTAINER_IDS}" ];then
+        docker stop "${CONTAINER_IDS}"
+        docker rm "${CONTAINER_IDS}"
+    fi
+}
+
+# Git
+function pull_all_repos(){
+    CURRENT_DIR="$(pwd)"
+    REPODIR="${1:-$(cdr && pwd)}"
+    REPOLOCATION="$(dirname "${REPODIR}")/$(basename "${REPODIR}")"
+    echo "Pulling latest in [${REPOLOCATION}]"
+    REPOLIST=$(find "${REPODIR}" -maxdepth 2 -mindepth 1 -name .git -type d -print| sed 's/.git//'|xargs -I {} basename {}|sort)
+    REPOLIST_LENGTH="$(echo "${REPOLIST}"|wc -w|xargs)"
+    GFA='git fetch --all --prune --jobs=10'
+    GBDA="git branch --merged|grep -v '*'|grep -v main|xargs -I {} git branch -d {}"
+    GL='git pull --all --prune --jobs=10'
+    GFM='git fetch origin main:main'
+    gtimeout 1m parallel --no-notice --bar --eta -j "${REPOLIST_LENGTH}" --tag \
+            "echo 'Pulling latest from {}'; cd ${REPODIR}/{} && eval ${GFA} && (eval ${GL} || eval ${GFM}) && eval ${GBDA}" ::: "${REPOLIST}"
+    cd "${CURRENT_DIR}" || exit
+}
+
+function rebase_main(){
+    gf origin main:main
+    grb main
+    gpush origin HEAD --force
+}
+
+function get_tag_diff(){
+    TAG1="${1}"
+    TAG2="${2}"
+    git --no-pager log --date=relative --pretty=format:"%x09 %ad %d %s (%aN)" v${TAG1}...v${TAG2}
+}
+
+function sso_login(){
+    export PROFILE="${1}"
+    aws sso logout && aws configure sso
+}
+
+function aws_console(){
+    export AWS_PROFILE="${1}"
+    ssocreds -p "${AWS_PROFILE}"
+    assume -c "${AWS_PROFILE}"
+}
+
+function update_branch(){
+    git fetch;
+    branch=${1:-$(git symbolic-ref --short HEAD)};
+    git checkout main && git branch -D ${branch} && git checkout ${branch}
+}
+
+
+function db_connect(){
+    /Users/jtavin/Document/scripts/db_connect.sh $1
+}
+
+function go_to_cdc_infra(){
+    cdr && \
+    cd devops-cdc-infra/ && \
+    export PYTHONPATH=. && \
+    source $PWD/.venv/bin/activate && \
+    export AWS_PROFILE=production
+}
+
+function fix_routes() {
+    local net_host="$1"
+    echo "🔍 Setup: Initializing route fix for $net_host..."
+
+    local ts_ip
+    ts_ip=$(tailscale ip -4 2> /dev/null)
+
+    if [[ -z "$ts_ip" ]]; then
+        echo "❌ Tailscale is not running or could not get IP."
+        return 1
+    fi
+
+    local ts_if
+    ts_if=$(ifconfig | awk -v target="$ts_ip" '$1 ~ /^[a-z0-9]+:/ {current_if=$1; sub(":", "", current_if)} $0 ~ target {print current_if; exit}')
+
+    if [[ -z "$ts_if" ]]; then
+        echo "❌ Could not find network interface for IP $ts_ip"
+        return 1
+    fi
+
+    echo "✅ Found Tailscale interface: $ts_if ($ts_ip)"
+
+    local ch_ips
+    ch_ips=("${(@f)$(dig +short "$net_host")}")
+
+    if [[ -z "$ch_ips" ]]; then
+        echo "❌ Could not resolve IPs for $net_host. Check your DNS."
+        return 1
+    fi
+
+    for ip in $ch_ips; do
+        echo "   ... processing IP: $ip"
+        sudo route -n delete "$ip" > /dev/null 2>&1
+        echo "👉 Routing $ip/32 via $ts_if"
+        sudo route -n add -net "$ip/32" -interface "$ts_if"
+    done
+    
+    echo "🎉 Done! Traffic to $net_host is now forced through Tailscale."
+}
+

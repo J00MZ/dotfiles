@@ -1,0 +1,72 @@
+# Aliases
+alias addblank="defaults write com.apple.dock persistent-apps -array-add '{"tile-type"="spacer-tile";}'; killall Dock"
+alias awscnsl="aws_console"
+alias boker='seem morning'
+alias bupg="brew update && brew upgrade \$(brew outdated -q|xargs) && brew cleanup"
+alias cdd='cd ${HOME}/Document'
+alias cdh='cd ${HOME}'
+alias cdl='cd ${HOME}/Downloads'
+alias cdr='cd ${HOME}/Document/repos'
+alias cds='cd ${HOME}/Document/scratch'
+alias cdt='cd ${HOME}/Document/tools'
+alias cgd='cd ${DRIVE_HOME}'
+alias cls='clear'
+alias code='open -a Visual\ Studio\ Code'
+alias dbc='db_connect'
+alias fchrs='fix_routes iu5ycasjfm.eu-central-1.aws.clickhouse.cloud'
+alias g2cdc='go_to_cdc_infra'
+alias gbc='git branch --show-current'
+alias gbdm="git branch --merged|grep -v '*'|grep -v main|xargs -I {} git branch -d {}"
+alias gl='git pull'
+alias gco='git checkout'
+alias grbi='git rebase -i'
+alias grb='git rebase'
+alias gf='git fetch'
+alias gla='git pull --all --prune --jobs=10'
+alias glgrep='git log --oneline --grep'
+alias glog='git log --graph --decorate --oneline'
+alias glstg='git ls-files --stage'
+alias gpush='git push'
+alias grh='git reset --hard'
+alias gstat='git status -u'
+alias gtd='get_tag_diff'
+alias gtm='gf origin main:main && grb main'
+alias gub='update_branch'
+alias gpf='gpush origin HEAD --force-with-lease'
+alias k='kubectl'
+alias kx='kubectx'
+alias kns='kubens'
+alias ll='ls -l'
+alias lla='ls -la'
+alias la='ls -ltra'
+alias myip="python -c 'import socket; print([l for l in ([ip for ip in socket.gethostbyname_ex(socket.gethostname())[2] if not ip.startswith(\"127.\")][:1], [[(s.connect((\"8.8.8.8\", 53)), s.getsockname()[0], s.close()) for s in [socket.socket(socket.AF_INET, socket.SOCK_DGRAM)]][0][1]]) if l][0][0])'"
+alias oops='fuck'
+alias pipun='pip freeze | xargs -I {} pip uninstall {} -y'
+alias pullall="pull_all_repos"
+alias rmallconts="stop_and_rm_all_containers"
+alias rmemptyimages="remove_empty_images"
+alias ssologin="sso_login"
+alias szrc='source ${HOME}/.zshrc'
+alias vbump='${HOME}/Document/repos/operations/cmdtools/version-bump.sh'
+alias vsc='code .'
+alias tfi='terraform init'
+alias tfp='terraform plan'
+alias tfa='terraform apply'
+alias tfw='terraform workspace'
+alias tfs='tfw select'
+alias tfu='terragrunt force-unlock'
+alias tfwl='tfw list'
+
+# Dotfiles management
+alias dotfiles='cd ${HOME}/Document/repos/dotfiles'
+alias dotsync='cd ${HOME}/Document/repos/dotfiles && git add -A && git commit -m "sync: $(date +%Y-%m-%d)" && git push'
+alias dotpull='cd ${HOME}/Document/repos/dotfiles && git pull'
+alias dotedit='code ${HOME}/Document/repos/dotfiles'
+
+# gnu locate
+if which glocate > /dev/null; then
+    alias locate='glocate'
+    alias updatedb='gupdatedb 2>/dev/null'
+    [[ -f "$HOME/locatedb" ]] && export LOCATE_PATH="$HOME/locatedb"
+fi
+

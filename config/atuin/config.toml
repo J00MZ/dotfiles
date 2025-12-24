@@ -1,0 +1,101 @@
+# Atuin Configuration
+# https://atuin.sh/docs/config/
+
+# Enable automatic update checks
+update_check = true
+
+# Use fuzzy search by default for better matching
+search_mode = "fuzzy"
+
+# Filter to current directory by default when using up-arrow
+filter_mode_shell_up_key_binding = "directory"
+
+# Use fuzzy search for up-arrow binding
+search_mode_shell_up_key_binding = "fuzzy"
+
+# Compact style for better terminal real estate
+style = "compact"
+
+# Show preview of full command
+show_preview = true
+max_preview_height = 4
+
+# Execute command immediately on Enter (press Tab to edit first)
+enter_accept = true
+
+# Use emacs keymap
+keymap_mode = "emacs"
+
+# Show help bar with version and keymap hints
+show_help = true
+
+# Enable tabs for search and inspect modes
+show_tabs = true
+
+# Filter out secrets automatically (AWS keys, GitHub tokens, etc.)
+secrets_filter = true
+
+# Commands to ignore from history (short commands that clutter history)
+history_filter = [
+    "^cd$",
+    "^cd \\.$",
+    "^ls$",
+    "^ll$",
+    "^la$",
+    "^lla$",
+    "^cls$",
+    "^clear$",
+    "^exit$",
+    "^pwd$",
+    "^history$",
+    "^szrc$",
+]
+
+[stats]
+# Track subcommands for these tools (useful for your git, kubectl, terraform usage)
+common_subcommands = [
+    "cargo",
+    "docker",
+    "git",
+    "go",
+    "kubectl",
+    "npm",
+    "pnpm",
+    "terraform",
+    "terragrunt",
+    "uv",
+    "yarn",
+    "brew",
+    "aws",
+    "gh",
+    "kubectx",
+    "kubens",
+]
+
+# Strip sudo from stats
+common_prefix = ["sudo"]
+
+# Ignore these from stats
+ignored_commands = [
+    "cd",
+    "ls",
+    "ll",
+    "la",
+    "lla",
+    "cls",
+    "clear",
+    "pwd",
+]
+
+[sync]
+# Enable sync v2 for better sync performance
+records = true
+
+[keys]
+# Allow scrolling past first/last entry with up/down keys
+scroll_exits = true
+
+[preview]
+# Auto-size preview based on selected command length
+strategy = "auto"
+

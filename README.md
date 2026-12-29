@@ -28,6 +28,7 @@ cd ~/Document/repos/dotfiles
 ./install.sh all    # Full installation (default)
 ./install.sh brew   # Install Homebrew packages only
 ./install.sh link   # Link dotfiles only
+./install.sh aliases # Link aliases and functions only, keep your .zshrc
 ```
 
 ## Managing Dotfiles

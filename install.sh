@@ -97,6 +97,18 @@ link_dotfiles() {
     success "Dotfiles linked"
 }
 
+link_aliases() {
+    link_file "$DOTFILES_DIR/zsh/aliases" "$HOME/.aliases"
+    link_file "$DOTFILES_DIR/zsh/functions" "$HOME/.functions"
+
+    # Aliases load first: the functions use them.
+    local name
+    for name in aliases functions; do
+        grep -qF ".$name\"" "$HOME/.zshrc" 2>/dev/null ||
+            printf '\n[[ -f "$HOME/.%s" ]] && source "$HOME/.%s"\n' "$name" "$name" >> "$HOME/.zshrc"
+    done
+}
+
 setup_shell() {
     local zsh_path
     zsh_path="$(which zsh)"
@@ -120,6 +132,9 @@ main() {
         link)
             link_dotfiles
             ;;
+        aliases)
+            link_aliases
+            ;;
         all)
             install_homebrew
             install_brew_packages
@@ -127,7 +142,7 @@ main() {
             setup_shell
             ;;
         *)
-            echo "Usage: $0 [brew|link|all]"
+            echo "Usage: $0 [brew|link|aliases|all]"
             exit 1
             ;;
     esac

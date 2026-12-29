@@ -69,18 +69,6 @@ function update_branch(){
 }
 
 
-function db_connect(){
-    /Users/jtavin/Document/scripts/db_connect.sh $1
-}
-
-function go_to_cdc_infra(){
-    cdr && \
-    cd devops-cdc-infra/ && \
-    export PYTHONPATH=. && \
-    source $PWD/.venv/bin/activate && \
-    export AWS_PROFILE=production
-}
-
 function fix_routes() {
     local net_host="$1"
     echo "🔍 Setup: Initializing route fix for $net_host..."
@@ -117,7 +105,6 @@ function fix_routes() {
         echo "👉 Routing $ip/32 via $ts_if"
         sudo route -n add -net "$ip/32" -interface "$ts_if"
     done
-    
+
     echo "🎉 Done! Traffic to $net_host is now forced through Tailscale."
 }
-

@@ -1,7 +1,6 @@
 # Aliases
 alias addblank="defaults write com.apple.dock persistent-apps -array-add '{"tile-type"="spacer-tile";}'; killall Dock"
 alias awscnsl="aws_console"
-alias boker='seem morning'
 alias bupg="brew update && brew upgrade \$(brew outdated -q|xargs) && brew cleanup"
 alias cdd='cd ${HOME}/Document'
 alias cdh='cd ${HOME}'
@@ -13,8 +12,6 @@ alias cgd='cd ${DRIVE_HOME}'
 alias cls='clear'
 alias code='open -a Visual\ Studio\ Code'
 alias dbc='db_connect'
-alias fchrs='fix_routes iu5ycasjfm.eu-central-1.aws.clickhouse.cloud'
-alias g2cdc='go_to_cdc_infra'
 alias gbc='git branch --show-current'
 alias gbdm="git branch --merged|grep -v '*'|grep -v main|xargs -I {} git branch -d {}"
 alias gl='git pull'
@@ -47,7 +44,6 @@ alias rmallconts="stop_and_rm_all_containers"
 alias rmemptyimages="remove_empty_images"
 alias ssologin="sso_login"
 alias szrc='source ${HOME}/.zshrc'
-alias vbump='${HOME}/Document/repos/operations/cmdtools/version-bump.sh'
 alias vsc='code .'
 alias tfi='terraform init'
 alias tfp='terraform plan'
@@ -56,6 +52,11 @@ alias tfw='terraform workspace'
 alias tfs='tfw select'
 alias tfu='terragrunt force-unlock'
 alias tfwl='tfw list'
+
+alias cupg='curl -fsSL https://openclaw.ai/install.sh | bash -s -- --no-onboard'
+alias gfm='git fetch origin main:main'
+alias ghocfg='ghostty +show-config --default --docs|grep -v '\''^\s*#'\''|grep -v '\''^\s*$'\'
+alias cdp='cd ~/Documents/Projects'
 
 # Dotfiles management
 alias dotfiles='cd ${HOME}/Document/repos/dotfiles'

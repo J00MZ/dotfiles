@@ -5,8 +5,8 @@ Personal dotfiles for macOS (Apple Silicon).
 ## Quick Start
 
 ```bash
-git clone https://github.com/J00MZ/dotfiles.git ~/Document/repos/dotfiles
-cd ~/Document/repos/dotfiles
+git clone https://github.com/J00MZ/dotfiles.git
+cd dotfiles
 ./install.sh
 ```
 
